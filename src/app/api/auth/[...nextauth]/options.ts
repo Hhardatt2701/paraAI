@@ -31,9 +31,7 @@ export const authOptions: NextAuthOptions = {
             } catch (error) {
                 console.error("Error during sign-in:", error);
                 return false;
-            } finally {
-                await prisma.$disconnect();
-            }
+            } 
         },
     },
     session: {

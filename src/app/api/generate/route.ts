@@ -5,6 +5,10 @@ import { authOptions } from '../auth/[...nextauth]/options';
 import { prisma } from '@/lib/prisma';
 
 export async function POST(req: Request) {
+    // 🔎 TEMP DEBUG — remove once the null-payload error is fixed
+    console.log("SECRET SET:", !!process.env.NEXTAUTH_SECRET);
+    console.log("GEMINI SET:", !!process.env.GEMINI_API_KEY);
+
     try {
         // 🔒 SAFE JSON parsing (prevents null payload crash)
         const body = await req.json().catch(() => null);
@@ -87,7 +91,7 @@ export async function POST(req: Request) {
 Generate ONLY the refined tweet meeting all rules`;
 
         const model = genAI.getGenerativeModel({
-            model: process.env.AI_MODEL ?? ""
+            model: "gemini-2.5-flash"
         });
 
         const result = await model.generateContent(prompt);
@@ -99,7 +103,11 @@ Generate ONLY the refined tweet meeting all rules`;
         );
 
     } catch (error) {
-        console.error("GENERATE API ERROR:", error);
+        // 🔎 TEMP DEBUG — full diagnostic output, remove once fixed
+        console.error("ERROR NAME:", (error as Error)?.name);
+        console.error("ERROR MESSAGE:", (error as Error)?.message);
+        console.error("ERROR STACK:", (error as Error)?.stack);
+        console.error("ERROR RAW:", error);
 
         return NextResponse.json(
             {

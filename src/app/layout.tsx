@@ -14,7 +14,7 @@ const Raleway_init = Raleway({
 });
 
 export const metadata: Metadata = {
-  title: "Tweet.ai",
+  title: "para.ai",
   description: "Refine your tweet with AI",
 };
 
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${Raleway_init.className} antialiased h-screen dark:bg-black bg-white`}
       >
